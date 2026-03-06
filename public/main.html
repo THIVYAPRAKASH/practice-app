@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Path</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Main section: shown first -->
+  <div class="card" id="mainSection">
+    <h1>You are on a great path to success...</h1>
+    <p class="subtitle">just be patience!</p>
+
+    <div class="options">
+      <button class="btn-option" onclick="pickChoice(1)">Option 1: I agree</button>
+      <button class="btn-option btn-option-2" onclick="pickChoice(2)">Option 2: I don't think so</button>
+    </div>
+  </div>
+
+  <!-- Result section: hidden until a choice is made -->
+  <div class="card hidden" id="resultSection">
+    <p id="resultMessage" class="result-text"></p>
+    <button class="btn-back" onclick="goBack()">Go back</button>
+  </div>
+
+
+  <script>
+    // ============================================================
+    // FRONTEND JAVASCRIPT
+    // This runs when the user clicks one of the two option buttons
+    // ============================================================
+
+    async function pickChoice(choice) {
+      // Send the choice (1 or 2) to the backend API
+      const response = await fetch('/api/choice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ choice: choice }) // Send { choice: 1 } or { choice: 2 }
+      });
+
+      // Read the message the server sent back
+      const data = await response.json();
+
+      // Hide the main section, show the result
+      document.getElementById('mainSection').classList.add('hidden');
+      document.getElementById('resultMessage').textContent = data.message;
+      document.getElementById('resultSection').classList.remove('hidden');
+    }
+
+    function goBack() {
+      // Show the main section again, hide the result
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('mainSection').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>

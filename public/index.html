@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <h1>Welcome</h1>
+    <p class="subtitle">Please log in to continue</p>
+
+    <!-- The login form -->
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Log In</button>
+    </form>
+
+    <!-- Error message (hidden by default, shown if login fails) -->
+    <p id="errorMsg" class="error hidden"></p>
+  </div>
+
+
+  <script>
+    // ============================================================
+    // FRONTEND JAVASCRIPT
+    // This runs in the browser and handles what happens when
+    // the user clicks "Log In"
+    // ============================================================
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault(); // Stop the page from refreshing
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      // Send the username and password to the backend API
+      // This is a "fetch" request — it's how the browser talks to the server
+      const response = await fetch('/api/login', {
+        method: 'POST',                          // POST = we're sending data
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }) // Convert to JSON text
+      });
+
+      // Read the response the server sent back
+      const data = await response.json();
+
+      if (data.success) {
+        // Login worked! Go to the main page
+        window.location.href = '/main.html';
+      } else {
+        // Login failed — show the error message
+        const errorMsg = document.getElementById('errorMsg');
+        errorMsg.textContent = data.message;
+        errorMsg.classList.remove('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>

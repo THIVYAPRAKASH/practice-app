@@ -1,0 +1,160 @@
+/* ============================================================
+   STYLE.CSS — Controls how everything looks in the browser
+   ============================================================ */
+
+/* Reset default browser styles and set the font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f0f1a;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* The white card in the center */
+.card {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 16px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e0e0ff;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.subtitle {
+  color: #8888aa;
+  font-size: 1rem;
+  margin-bottom: 32px;
+}
+
+/* Form inputs */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background: #0f0f1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  border-color: #6c63ff;
+}
+
+input::placeholder {
+  color: #555577;
+}
+
+/* Submit button on login page */
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+button[type="submit"]:hover {
+  background: #5a52dd;
+}
+
+/* Option buttons on main page */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.btn-option {
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+  background: #6c63ff;
+  color: white;
+}
+
+.btn-option:hover {
+  background: #5a52dd;
+  transform: scale(1.02);
+}
+
+.btn-option-2 {
+  background: #2a2a4a;
+  color: #ccccff;
+}
+
+.btn-option-2:hover {
+  background: #3a3a6a;
+  transform: scale(1.02);
+}
+
+/* Result message */
+.result-text {
+  font-size: 1.3rem;
+  color: #a0f0c0;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+/* Go back button */
+.btn-back {
+  padding: 12px 28px;
+  background: transparent;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  color: #8888aa;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-back:hover {
+  border-color: #6c63ff;
+  color: #ffffff;
+}
+
+/* Error message */
+.error {
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  margin-top: 16px;
+}
+
+/* Hide something */
+.hidden {
+  display: none;
+}
